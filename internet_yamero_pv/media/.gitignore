@@ -1,0 +1,5 @@
+*.flac
+*.wav
+*.mp3
+*.mp4
+!analysis.npz
