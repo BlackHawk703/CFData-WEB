@@ -56,3 +56,8 @@ app/src/main/jniLibs/*/libcfdata.so
 # Windows alternate data stream artifacts copied into archives
 *.Zone.Identifier
 *Zone.Identifier*
+internet_yamero_pv/media/*.flac
+internet_yamero_pv/media/*.wav
+internet_yamero_pv/media/*.mp4
+internet_yamero_pv/**/__pycache__/
+internet_yamero_pv/**/*.pyc
