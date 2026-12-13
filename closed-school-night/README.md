@@ -14,6 +14,16 @@ npm run dev
 
 打开终端提示的本地地址（默认 `http://127.0.0.1:5188`）。
 
+## 部署到 Cloudflare Workers
+
+静态资源 Worker（`wrangler.jsonc` → `assets.directory: ./dist`）：
+
+```bash
+npm run deploy
+```
+
+线上地址：https://closed-school-night.sdy9gm85nd.workers.dev
+
 ## 目标流程（防剧透略）
 
 1. 在教室找板书与纸条，解开办公室密码锁  
