@@ -8,8 +8,8 @@
   --warn: #c9a227;
   --danger: #b84a4a;
   --glow: rgba(120, 199, 160, 0.18);
-  --font-display: "ZCOOL XiaoWei", "Noto Serif SC", serif;
-  --font-body: "Noto Serif SC", "Songti SC", serif;
+  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font-body: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
 }
 
 * {
