@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#071016" />
+    <title>闭校夜</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23071016'/%3E%3Crect x='14' y='10' width='36' height='44' fill='%231a2a33'/%3E%3Crect x='22' y='18' width='8' height='8' fill='%2378c7a0' opacity='.35'/%3E%3Crect x='34' y='18' width='8' height='8' fill='%2378c7a0' opacity='.15'/%3E%3Ccircle cx='32' cy='48' r='3' fill='%23c9a227'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="闭校夜游戏画布"></canvas>
+
+      <section id="title-screen" class="screen">
+        <div class="title-wash" aria-hidden="true"></div>
+        <div class="title-grid" aria-hidden="true"></div>
+        <div class="title-copy">
+          <p class="eyebrow">校园追踪恐怖 · 原创短篇</p>
+          <h1>闭校夜</h1>
+          <p class="subtitle">青岚中学 · 未归档事件</p>
+          <p class="tagline">
+            手电照见走廊，却照不见谁在跟着你。<br />
+            收集校徽碎片，解开门锁，并在谎言与真相之间做一次选择。
+          </p>
+          <div class="title-actions">
+            <button id="btn-start" class="btn primary" type="button">进入教学楼</button>
+            <button id="btn-howto" class="btn ghost" type="button">操作说明</button>
+          </div>
+          <p class="disclaimer">
+            本作为独立原创演示，灵感来自校园追踪解谜类型，并非《白色情人节》系列复制品。
+          </p>
+        </div>
+        <aside class="title-sil" aria-hidden="true">
+          <div class="school-block"></div>
+          <div class="window w1"></div>
+          <div class="window w2"></div>
+          <div class="window w3"></div>
+          <div class="beam"></div>
+        </aside>
+      </section>
+
+      <section id="howto-screen" class="screen hidden">
+        <div class="panel">
+          <h2>操作</h2>
+          <ul>
+            <li><kbd>WASD</kbd> / 方向键 移动</li>
+            <li><kbd>Shift</kbd> 奔跑（更吵，更容易被发现）</li>
+            <li><kbd>Ctrl</kbd> 蹲下（降低被发现概率）</li>
+            <li><kbd>R</kbd> 开关手电</li>
+            <li><kbd>F</kbd> 相机闪光（眩晕追猎者，胶卷有限）</li>
+            <li><kbd>E</kbd> / 点击 交互：拾取、读笔记、开门、输密码</li>
+            <li><kbd>I</kbd> 背包与笔记</li>
+            <li><kbd>M</kbd> 简略地图</li>
+            <li><kbd>Esc</kbd> 暂停</li>
+          </ul>
+          <p class="hint">
+            大门上锁后，校工会在走廊巡视。关上门、关手电、躲进教室；被发现就跑、关门、闪光脱身。
+          </p>
+          <button id="btn-howto-back" class="btn primary" type="button">返回</button>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="panel slim">
+          <h2>暂停</h2>
+          <button id="btn-resume" class="btn primary" type="button">继续</button>
+          <button id="btn-restart" class="btn ghost" type="button">重新开始</button>
+          <button id="btn-quit" class="btn ghost" type="button">回标题</button>
+        </div>
+      </section>
+
+      <section id="ending-screen" class="screen hidden">
+        <div class="panel ending">
+          <p class="eyebrow" id="ending-kind">结局</p>
+          <h2 id="ending-title">—</h2>
+          <p id="ending-body"></p>
+          <button id="btn-ending-again" class="btn primary" type="button">再走一遍</button>
+        </div>
+      </section>
+
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="vitals">
+            <span id="hp-label">状态</span>
+            <div class="bar"><i id="hp-bar"></i></div>
+          </div>
+          <div class="vitals">
+            <span>体力</span>
+            <div class="bar stamina"><i id="stamina-bar"></i></div>
+          </div>
+          <div class="film">胶卷 <b id="film-count">2</b></div>
+        </div>
+        <div id="objective" class="objective">目标：进入教学楼，找回你的笔记本。</div>
+        <div id="toast" class="toast hidden"></div>
+        <div id="prompt" class="prompt hidden"></div>
+        <div class="mobile-pad" aria-hidden="true">
+          <div class="stick" id="stick">
+            <div class="knob" id="knob"></div>
+          </div>
+          <div class="mob-btns">
+            <button type="button" data-act="interact">E</button>
+            <button type="button" data-act="flash">F</button>
+            <button type="button" data-act="light">R</button>
+            <button type="button" data-act="crouch">蹲</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="inventory" class="overlay hidden">
+        <div class="panel wide">
+          <h2>背包 / 笔记</h2>
+          <div class="inv-cols">
+            <div>
+              <h3>物品</h3>
+              <ul id="inv-items"></ul>
+            </div>
+            <div>
+              <h3>笔记</h3>
+              <ul id="inv-notes"></ul>
+              <pre id="note-view" class="note-view">选中左侧笔记阅读。</pre>
+            </div>
+          </div>
+          <button id="btn-inv-close" class="btn primary" type="button">关闭 (I)</button>
+        </div>
+      </div>
+
+      <div id="map-overlay" class="overlay hidden">
+        <div class="panel slim">
+          <h2>教学楼简图</h2>
+          <canvas id="mini-map" width="320" height="240"></canvas>
+          <button id="btn-map-close" class="btn primary" type="button">关闭 (M)</button>
+        </div>
+      </div>
+
+      <div id="modal" class="overlay hidden">
+        <div class="panel" id="modal-panel">
+          <h2 id="modal-title">—</h2>
+          <div id="modal-body"></div>
+          <div id="modal-actions" class="modal-actions"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
